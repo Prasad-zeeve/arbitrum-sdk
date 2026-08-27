@@ -10,5 +10,9 @@
   "devDependencies": {
     "@types/node": "^20.9.0",
     "typescript": "^5.2.2"
+  },
+  "dependencies": {
+    "@arbitrum/chain-sdk": "^0.26.0",
+    "viem": "^1.20.0"
   }
 }

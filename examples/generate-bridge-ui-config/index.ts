@@ -1,5 +1,5 @@
 import { createPublicClient, http } from 'viem';
-import { arbitrumSepolia } from 'viem/chains';
+import { mainnet } from 'viem/chains';
 import { config } from 'dotenv';
 import { getBridgeUiConfig } from '@arbitrum/chain-sdk';
 import { writeFile } from 'fs/promises';
@@ -7,8 +7,8 @@ config();
 
 async function main() {
   try {
-    // use the arbitrumSepolia chain as parent chain
-    const parentChain = arbitrumSepolia;
+    // use the mainnet chain as parent chain
+    const parentChain = mainnet;
 
     // get the deployment transaction hash from the environment variables
     const txHash = process.env.ORBIT_DEPLOYMENT_TRANSACTION_HASH as `0x${string}`;
@@ -16,7 +16,7 @@ async function main() {
     // create a public client for the parent chain
     const parentChainPublicClient = createPublicClient({
       chain: parentChain,
-      transport: http(),
+      transport: http(process.env.PARENT_CHAIN_RPC),
     });
 
     // get the bridge UI info
@@ -24,7 +24,7 @@ async function main() {
       params: {
         parentChain,
         deploymentTxHash: txHash,
-        chainName: process.env.ORBIT_CHAIN_NAME || 'My Orbit Chain2',
+        chainName: process.env.ORBIT_CHAIN_NAME || 'OMAChain',
         rpcUrl: process.env.ORBIT_CHAIN_RPC || 'http://localhost:8449',
         explorerUrl: process.env.ORBIT_CHAIN_EXPLORER_URL || 'http://localhost',
       },

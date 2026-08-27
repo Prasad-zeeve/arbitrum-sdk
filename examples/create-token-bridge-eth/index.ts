@@ -47,8 +47,8 @@ const parentChainPublicClient = createPublicClient({
 // define chain config for the orbit chain
 const orbitChain = defineChain({
   id: Number(process.env.ORBIT_CHAIN_ID),
-  network: 'Orbit chain',
-  name: 'orbit',
+  network: 'My Orbit',
+  name: 'My Orbit',
   nativeCurrency: { name: 'Ether', symbol: 'ETH', decimals: 18 },
   rpcUrls: {
     default: {
@@ -73,6 +73,7 @@ async function main() {
       rollupOwner: rollupOwner.address,
     },
     parentChainPublicClient,
+    orbitChainPublicClient,  // ✅ add this
     account: rollupOwner.address,
     retryableGasOverrides: {
       maxSubmissionCostForFactory: { percentIncrease: 100n },
@@ -138,6 +139,7 @@ async function main() {
   const setWethGatewayTxRequest = await createTokenBridgePrepareSetWethGatewayTransactionRequest({
     rollup: process.env.ROLLUP_ADDRESS as `0x${string}`,
     parentChainPublicClient,
+    orbitChainPublicClient,  // ✅ add this
     account: rollupOwner.address,
     retryableGasOverrides: {
       gasLimit: {

@@ -46,6 +46,10 @@ const parentChainPublicClient = createPublicClient({
 // load the deployer account
 const deployer = privateKeyToAccount(sanitizePrivateKey(process.env.DEPLOYER_PRIVATE_KEY));
 
+// set the rollup creator version ('v2.1' | 'v3.2')
+const rollupCreatorVersion = 'v2.1' as const;
+ 
+
 async function main() {
   // generate a random chain id
   const chainId = generateChainId();
@@ -60,7 +64,24 @@ async function main() {
         DataAvailabilityCommittee: true,
       },
     }),
-  });
+    confirmPeriodBlocks: 1n,          // ✅ minimum, saves nothing on deploy but reduces staking period
+    baseStake: 1n,                    // ✅ 1 wei instead of 1 ETH — huge saving for validator
+  }, rollupCreatorVersion);
+    // --- optional overrides ---
+    // confirmPeriodBlocks: 45818n,       // blocks until assertion is confirmed (default: ~7 days on mainnet, ~30 min on testnet)
+    // challengeGracePeriodBlocks: 200n,  // (v3.2 only) extra grace period for challenges
+    // minimumAssertionPeriod: 75n,       // (v3.2 only) min blocks between assertions
+    // validatorAfkBlocks: 201600n,       // (v3.2 only) blocks before validator is considered AFK
+    // baseStake: 1000000000000000000n,   // minimum stake in wei (default: 1 ETH)
+    // stakeToken: '0xYourTokenAddress',  // (v3.2 only) ERC-20 address used for staking
+    // loserStakeEscrow: '0xYourAddress', // address that receives loser's stake
+    // sequencerInboxMaxTimeVariation: {  // 3 days
+    //   delayBlocks: 5760n,
+    //   futureBlocks: 48n,
+    //   delaySeconds: 86400n,
+    //   futureSeconds: 3600n,
+    // },
+  // }, rollupCreatorVersion);
 
   try {
     await createRollup({
@@ -68,9 +89,11 @@ async function main() {
         config: createRollupConfig,
         batchPosters: [batchPoster],
         validators: [validator],
+        deployFactoriesToL2: false,   // ✅ skips deploying factories to L2, saves gas
       },
       account: deployer,
       parentChainPublicClient,
+      rollupCreatorVersion,
     });
   } catch (error) {
     console.error(`Rollup creation failed with error: ${error}`);

@@ -4,7 +4,6 @@ import { arbitrumSepolia } from 'viem/chains';
 import {
   createRollupFetchTransactionHash,
   createRollupPrepareTransactionReceipt,
-  upgradeExecutorFetchPrivilegedAccounts,
   upgradeExecutorPrepareAddExecutorTransactionRequest,
   createTokenBridgeFetchTokenBridgeContracts,
 } from '@arbitrum/chain-sdk';
@@ -72,6 +71,9 @@ const deployer = privateKeyToAccount(sanitizePrivateKey(process.env.ROLLUP_OWNER
 
 // calculating the executor role hash
 const UPGRADE_EXECUTOR_ROLE_EXECUTOR = keccak256(toHex('EXECUTOR_ROLE'));
+const upgradeExecutorRoleReadAbi = parseAbi([
+  'function hasRole(bytes32 role, address account) view returns (bool)',
+]);
 
 async function main() {
   //
@@ -80,10 +82,12 @@ async function main() {
   //
   // get the core contracts
   console.log('Fetching UpgradeExecutor address in the parent chain...');
-  const transactionHash = await createRollupFetchTransactionHash({
-    rollup: process.env.ROLLUP_ADDRESS as `0x${string}`,
-    publicClient: parentChainPublicClient,
-  });
+  const transactionHash = process.env.ROLLUP_CREATION_TRANSACTION_HASH
+    ? (process.env.ROLLUP_CREATION_TRANSACTION_HASH as `0x${string}`)
+    : await createRollupFetchTransactionHash({
+        rollup: process.env.ROLLUP_ADDRESS as `0x${string}`,
+        publicClient: parentChainPublicClient,
+      });
   const transactionReceipt = createRollupPrepareTransactionReceipt(
     await parentChainPublicClient.getTransactionReceipt({ hash: transactionHash }),
   );
@@ -92,38 +96,51 @@ async function main() {
 
   // prepare the transaction to add the executor role in the parent chain
   const newExecutorAccountAddress = process.env.NEW_EXECUTOR_ACCOUNT_ADDRESS as `0x${string}`;
-  console.log(
-    `Adding ${newExecutorAccountAddress} as new account with executor role in the parent chain (${UPGRADE_EXECUTOR_ROLE_EXECUTOR})`,
-  );
-  const addExecutorTransactionRequest = await upgradeExecutorPrepareAddExecutorTransactionRequest({
-    account: newExecutorAccountAddress,
-    upgradeExecutorAddress: coreContracts.upgradeExecutor,
-    executorAccountAddress: deployer.address,
-    publicClient: parentChainPublicClient,
+  const hasParentChainExecutorRole = await parentChainPublicClient.readContract({
+    address: coreContracts.upgradeExecutor,
+    abi: upgradeExecutorRoleReadAbi,
+    functionName: 'hasRole',
+    args: [UPGRADE_EXECUTOR_ROLE_EXECUTOR, newExecutorAccountAddress],
   });
 
-  // sign and send the transaction
-  const addExecutorTransactionHash = await parentChainPublicClient.sendRawTransaction({
-    serializedTransaction: await deployer.signTransaction(addExecutorTransactionRequest),
-  });
+  if (hasParentChainExecutorRole) {
+    console.log(
+      `Account ${newExecutorAccountAddress} already has the executor role in the parent chain. Skipping.`,
+    );
+  } else {
+    console.log(
+      `Adding ${newExecutorAccountAddress} as new account with executor role in the parent chain (${UPGRADE_EXECUTOR_ROLE_EXECUTOR})`,
+    );
+    const addExecutorTransactionRequest = await upgradeExecutorPrepareAddExecutorTransactionRequest(
+      {
+        account: newExecutorAccountAddress,
+        upgradeExecutorAddress: coreContracts.upgradeExecutor,
+        executorAccountAddress: deployer.address,
+        publicClient: parentChainPublicClient,
+      },
+    );
 
-  // wait for transaction receipt
-  const addExecutorTransactionReceipt = await parentChainPublicClient.waitForTransactionReceipt({
-    hash: addExecutorTransactionHash,
-  });
-  console.log(
-    `New executor account added in ${getBlockExplorerUrl(parentChain)}/tx/${
-      addExecutorTransactionReceipt.transactionHash
-    }`,
-  );
+    const addExecutorTransactionHash = await parentChainPublicClient.sendRawTransaction({
+      serializedTransaction: await deployer.signTransaction(addExecutorTransactionRequest),
+    });
 
-  // verify that the account has been added to the list of privileged accounts
-  console.log('Fetching current privileged accounts in the parent chain...');
-  const privilegedAccounts = await upgradeExecutorFetchPrivilegedAccounts({
-    upgradeExecutorAddress: coreContracts.upgradeExecutor,
-    publicClient: parentChainPublicClient,
+    const addExecutorTransactionReceipt = await parentChainPublicClient.waitForTransactionReceipt({
+      hash: addExecutorTransactionHash,
+    });
+    console.log(
+      `New executor account added in ${getBlockExplorerUrl(parentChain)}/tx/${
+        addExecutorTransactionReceipt.transactionHash
+      }`,
+    );
+  }
+
+  const parentChainExecutorRoleAfter = await parentChainPublicClient.readContract({
+    address: coreContracts.upgradeExecutor,
+    abi: upgradeExecutorRoleReadAbi,
+    functionName: 'hasRole',
+    args: [UPGRADE_EXECUTOR_ROLE_EXECUTOR, newExecutorAccountAddress],
   });
-  console.log(privilegedAccounts);
+  console.log(`Parent-chain executor role status: ${parentChainExecutorRoleAfter}`);
 
   //
   // Orbit chain
@@ -144,42 +161,53 @@ async function main() {
   console.log(`UpgradeExecutor address: ${orbitChainUpgradeExecutor}`);
 
   // prepare the transaction to add the executor role in the orbit chain
-  console.log(
-    `Adding ${newExecutorAccountAddress} as new account with executor role in the Orbit chain (${UPGRADE_EXECUTOR_ROLE_EXECUTOR})`,
-  );
-  const addExecutorTransactionRequestOnOrbitChain =
-    await upgradeExecutorPrepareAddExecutorTransactionRequest({
-      account: newExecutorAccountAddress,
-      upgradeExecutorAddress: orbitChainUpgradeExecutor,
-      executorAccountAddress: deployer.address,
-      publicClient: orbitChainPublicClient,
-    });
-
-  // sign and send the transaction
-  const addExecutorTransactionHashOnOrbitChain = await orbitChainPublicClient.sendRawTransaction({
-    serializedTransaction: await deployer.signTransaction(
-      addExecutorTransactionRequestOnOrbitChain,
-    ),
+  const hasOrbitChainExecutorRole = await orbitChainPublicClient.readContract({
+    address: orbitChainUpgradeExecutor,
+    abi: upgradeExecutorRoleReadAbi,
+    functionName: 'hasRole',
+    args: [UPGRADE_EXECUTOR_ROLE_EXECUTOR, newExecutorAccountAddress],
   });
 
-  // wait for transaction receipt
-  const addExecutorTransactionReceiptOnOrbitChain =
-    await orbitChainPublicClient.waitForTransactionReceipt({
-      hash: addExecutorTransactionHashOnOrbitChain,
-    });
-  console.log(
-    `New executor account added in ${getBlockExplorerUrl(orbitChain)}/tx/${
-      addExecutorTransactionReceiptOnOrbitChain.transactionHash
-    }`,
-  );
+  if (hasOrbitChainExecutorRole) {
+    console.log(
+      `Account ${newExecutorAccountAddress} already has the executor role in the Orbit chain. Skipping.`,
+    );
+  } else {
+    console.log(
+      `Adding ${newExecutorAccountAddress} as new account with executor role in the Orbit chain (${UPGRADE_EXECUTOR_ROLE_EXECUTOR})`,
+    );
+    const addExecutorTransactionRequestOnOrbitChain =
+      await upgradeExecutorPrepareAddExecutorTransactionRequest({
+        account: newExecutorAccountAddress,
+        upgradeExecutorAddress: orbitChainUpgradeExecutor,
+        executorAccountAddress: deployer.address,
+        publicClient: orbitChainPublicClient,
+      });
 
-  // verify that the account has been added to the list of privileged accounts
-  console.log('Fetching current privileged accounts in the Orbit chain...');
-  const privilegedAccountsOnOrbitChain = await upgradeExecutorFetchPrivilegedAccounts({
-    upgradeExecutorAddress: orbitChainUpgradeExecutor,
-    publicClient: orbitChainPublicClient,
+    const addExecutorTransactionHashOnOrbitChain = await orbitChainPublicClient.sendRawTransaction({
+      serializedTransaction: await deployer.signTransaction(
+        addExecutorTransactionRequestOnOrbitChain,
+      ),
+    });
+
+    const addExecutorTransactionReceiptOnOrbitChain =
+      await orbitChainPublicClient.waitForTransactionReceipt({
+        hash: addExecutorTransactionHashOnOrbitChain,
+      });
+    console.log(
+      `New executor account added in ${getBlockExplorerUrl(orbitChain)}/tx/${
+        addExecutorTransactionReceiptOnOrbitChain.transactionHash
+      }`,
+    );
+  }
+
+  const orbitChainExecutorRoleAfter = await orbitChainPublicClient.readContract({
+    address: orbitChainUpgradeExecutor,
+    abi: upgradeExecutorRoleReadAbi,
+    functionName: 'hasRole',
+    args: [UPGRADE_EXECUTOR_ROLE_EXECUTOR, newExecutorAccountAddress],
   });
-  console.log(privilegedAccountsOnOrbitChain);
+  console.log(`Orbit-chain executor role status: ${orbitChainExecutorRoleAfter}`);
 }
 
 main();

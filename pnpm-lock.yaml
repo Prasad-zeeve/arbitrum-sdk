@@ -21,13 +21,17 @@ overrides:
 importers:
 
   .:
+    dependencies:
+      '@arbitrum/chain-sdk':
+        specifier: ^0.26.0
+        version: 0.26.0(typescript@5.2.2)(viem@1.20.0(typescript@5.2.2)(zod@4.3.6))(zod@4.3.6)
     devDependencies:
       '@offchainlabs/prettier-config':
         specifier: 0.2.1
         version: 0.2.1(prettier@2.8.8)
       '@types/node':
-        specifier: ^20.9.0
-        version: 20.9.0
+        specifier: ^25.9.3
+        version: 25.9.3
       '@wagmi/cli':
         specifier: ^1.5.2
         version: 1.5.2(typescript@5.2.2)
@@ -69,10 +73,29 @@ importers:
         version: 1.20.0(typescript@5.2.2)(zod@4.3.6)
       vitest:
         specifier: ^4.1.0
-        version: 4.1.0(@types/node@20.9.0)(vite@7.3.2(@types/node@20.9.0)(lightningcss@1.32.0)(tsx@4.22.1)(yaml@2.8.3))
+        version: 4.1.0(@types/node@25.9.3)(vite@7.3.2(@types/node@25.9.3)(lightningcss@1.32.0)(tsx@4.22.1)(yaml@2.8.3))
       zod:
         specifier: 4.3.6
         version: 4.3.6
+
+  examples/add-batch-poster:
+    dependencies:
+      '@arbitrum/chain-sdk':
+        specifier: ^0.27.0
+        version: 0.27.0(typescript@5.2.2)(viem@1.20.0(typescript@5.2.2)(zod@4.3.6))
+      dotenv:
+        specifier: ^16.3.1
+        version: 16.3.1
+      viem:
+        specifier: 1.20.0
+        version: 1.20.0(typescript@5.2.2)(zod@4.3.6)
+    devDependencies:
+      '@types/node':
+        specifier: ^20.9.0
+        version: 20.9.0
+      typescript:
+        specifier: ^5.2.2
+        version: 5.2.2
 
   examples/create-rollup-custom-fee-token:
     devDependencies:
@@ -84,6 +107,13 @@ importers:
         version: 5.2.2
 
   examples/create-rollup-eth:
+    dependencies:
+      '@arbitrum/chain-sdk':
+        specifier: ^0.26.0
+        version: 0.26.0(typescript@5.2.2)(viem@1.20.0(typescript@5.2.2)(zod@4.3.6))(zod@4.3.6)
+      viem:
+        specifier: 1.20.0
+        version: 1.20.0(typescript@5.2.2)(zod@4.3.6)
     devDependencies:
       '@types/node':
         specifier: ^20.9.0
@@ -128,7 +158,52 @@ importers:
         specifier: ^5.2.2
         version: 5.2.2
 
+  examples/remove-batch-poster:
+    dependencies:
+      '@arbitrum/chain-sdk':
+        specifier: ^0.27.0
+        version: 0.27.0(typescript@5.2.2)(viem@1.20.0(typescript@5.2.2)(zod@4.3.6))
+      dotenv:
+        specifier: ^16.3.1
+        version: 16.3.1
+      viem:
+        specifier: 1.20.0
+        version: 1.20.0(typescript@5.2.2)(zod@4.3.6)
+    devDependencies:
+      '@types/node':
+        specifier: ^20.9.0
+        version: 20.9.0
+      typescript:
+        specifier: ^5.2.2
+        version: 5.2.2
+
+  examples/remove-validator:
+    dependencies:
+      '@arbitrum/chain-sdk':
+        specifier: ^0.27.0
+        version: 0.27.0(typescript@5.2.2)(viem@1.20.0(typescript@5.2.2)(zod@4.3.6))
+      dotenv:
+        specifier: ^16.3.1
+        version: 16.3.1
+      viem:
+        specifier: 1.20.0
+        version: 1.20.0(typescript@5.2.2)(zod@4.3.6)
+    devDependencies:
+      '@types/node':
+        specifier: ^20.9.0
+        version: 20.9.0
+      typescript:
+        specifier: ^5.2.2
+        version: 5.2.2
+
   examples/set-new-validators:
+    dependencies:
+      '@arbitrum/chain-sdk':
+        specifier: ^0.27.0
+        version: 0.27.0(typescript@5.2.2)(viem@1.20.0(typescript@5.2.2)(zod@4.3.6))
+      viem:
+        specifier: 1.20.0
+        version: 1.20.0(typescript@5.2.2)(zod@4.3.6)
     devDependencies:
       '@types/node':
         specifier: ^20.9.0
@@ -184,6 +259,32 @@ importers:
         version: 5.2.2
 
   examples/upgrade-executor-add-account:
+    dependencies:
+      '@arbitrum/chain-sdk':
+        specifier: ^0.27.0
+        version: 0.27.0(typescript@5.2.2)(viem@1.20.0(typescript@5.2.2)(zod@4.3.6))
+      viem:
+        specifier: 1.20.0
+        version: 1.20.0(typescript@5.2.2)(zod@4.3.6)
+    devDependencies:
+      '@types/node':
+        specifier: ^20.9.0
+        version: 20.9.0
+      typescript:
+        specifier: ^5.2.2
+        version: 5.2.2
+
+  examples/upgrade-executor-remove-account:
+    dependencies:
+      '@arbitrum/chain-sdk':
+        specifier: ^0.27.0
+        version: 0.27.0(typescript@5.2.2)(viem@1.20.0(typescript@5.2.2)(zod@4.3.6))
+      dotenv:
+        specifier: ^16.3.1
+        version: 16.3.1
+      viem:
+        specifier: 1.20.0
+        version: 1.20.0(typescript@5.2.2)(zod@4.3.6)
     devDependencies:
       '@types/node':
         specifier: ^20.9.0
@@ -235,6 +336,19 @@ packages:
 
   '@adraffy/ens-normalize@1.10.1':
     resolution: {integrity: sha512-96Z2IP3mYmF1Xg2cDm8f1gWGf/HUVedQ3FMifV4kG/PQ4yEP51xDtRAEfhVNt5f/uzpNkZHwWQuUcu6D6K+Ekw==}
+
+  '@arbitrum/chain-sdk@0.26.0':
+    resolution: {integrity: sha512-uNbsSO2YsMvJ7FkQKVnQQPV7NLXiXQNYT/6yMYJUZd7FXuxrWa1F026tVMTEg9elpJIpVYuCcNneJguN2I6vHQ==}
+    engines: {node: '>=18'}
+    peerDependencies:
+      viem: 1.20.0
+
+  '@arbitrum/chain-sdk@0.27.0':
+    resolution: {integrity: sha512-+SneuQQcaQK+J3mJ4wIcxMQzkezvVo8t1zWFlvHuGJFFN9pugA/eiH1HXfo6hdLTAjO/JCHLLVqDYNFlRq5Aqg==}
+    engines: {node: '>=18'}
+    hasBin: true
+    peerDependencies:
+      viem: 1.20.0
 
   '@arbitrum/nitro-contracts@1.1.1':
     resolution: {integrity: sha512-4Tyk3XVHz+bm8UujUC78LYSw3xAxyYvBCxfEX4z3qE4/ww7Qck/rmce5gbHMzQjArEAzAP2YSfYIFuIFuRXtfg==}
@@ -881,6 +995,9 @@ packages:
   '@offchainlabs/fund-distribution-contracts@1.0.1':
     resolution: {integrity: sha512-ig1aAmfWPpq9474td6M/f/ltseipM2c5xs3nAsv9JX6YBhRF4OlNBczfdtjTgEh069rCnu4DcFSdoNzuaHDxBg==}
 
+  '@offchainlabs/fund-distribution-contracts@1.1.0':
+    resolution: {integrity: sha512-tSD0cMJ1q1cjKawfeDc+Rg2x5ezi1eSDikFt5nzDcqETcfTk2Z6dzMV1UQgDdgVuMxmdaO57OAkqdNrtGXXRxA==}
+
   '@offchainlabs/prettier-config@0.2.1':
     resolution: {integrity: sha512-VjE4Hahx9ipTheXJVlt7tFtHeMVvlYUkKNT4uxnAK4i4qrLcqhlm/4GE9mueOS/Syi2/gzDKvNH0nk6+ts2IrA==}
     peerDependencies:
@@ -1100,6 +1217,9 @@ packages:
 
   '@types/node@20.9.0':
     resolution: {integrity: sha512-nekiGu2NDb1BcVofVcEKMIwzlx4NjHlcjhoxxKBNLtz15Y1z7MYf549DFvkHSId02Ax6kGwWntIBPC3l/JZcmw==}
+
+  '@types/node@25.9.3':
+    resolution: {integrity: sha512-603BddQMv3pUcr4U2dhujk83N2tTDVr/34wII2B6bJy6g+8WD6yUb11jszNs0gdi4PesVWl7ABt8nYMVpnLUcg==}
 
   '@types/pbkdf2@3.1.2':
     resolution: {integrity: sha512-uRwJqmiXmh9++aSu1VNEn3iIxWOhd8AHXNSdlaLfdAAdSTY9jYVeGWnzejM3dvrkbqE3/hyQkQQ29IFATEGlew==}
@@ -2778,6 +2898,9 @@ packages:
   undici-types@5.26.5:
     resolution: {integrity: sha512-JlCMO+ehdEIKqlFxk6IfVoAUVmgz7cU7zD/h9XZ0qzeosSHmUJVOzSQvvYSYWXkFXC+IfLKSIffhv0sVZup6pA==}
 
+  undici-types@7.24.6:
+    resolution: {integrity: sha512-WRNW+sJgj5OBN4/0JpHFqtqzhpbnV0GuB+OozA9gCL7a993SmU+1JBZCzLNxYsbMfIeDL+lTsphD5jN5N+n0zg==}
+
   universalify@2.0.1:
     resolution: {integrity: sha512-gptHNQghINnc/vTGIk0SOFGFNXw7JVrlRUtConJRlvaw6DuX0wO5Jeko9sWrMBhh+PsYAZ7oXAiOnf/UKogyiw==}
     engines: {node: '>= 10.0.0'}
@@ -2977,6 +3100,43 @@ snapshots:
   '@adraffy/ens-normalize@1.10.0': {}
 
   '@adraffy/ens-normalize@1.10.1': {}
+
+  '@arbitrum/chain-sdk@0.26.0(typescript@5.2.2)(viem@1.20.0(typescript@5.2.2)(zod@4.3.6))(zod@4.3.6)':
+    dependencies:
+      '@arbitrum/sdk': 4.0.4
+      '@arbitrum/token-bridge-contracts': 1.2.2
+      '@ethersproject/abstract-provider': 5.7.0
+      '@ethersproject/providers': 5.7.2
+      '@offchainlabs/fund-distribution-contracts': 1.0.1
+      '@safe-global/protocol-kit': 4.1.7(typescript@5.2.2)(zod@4.3.6)
+      abitype: 0.9.8(typescript@5.2.2)(zod@4.3.6)
+      ethers: 5.7.2
+      viem: 1.20.0(typescript@5.2.2)(zod@4.3.6)
+    transitivePeerDependencies:
+      - bufferutil
+      - supports-color
+      - typescript
+      - utf-8-validate
+      - zod
+
+  '@arbitrum/chain-sdk@0.27.0(typescript@5.2.2)(viem@1.20.0(typescript@5.2.2)(zod@4.3.6))':
+    dependencies:
+      '@arbitrum/sdk': 4.0.4
+      '@arbitrum/token-bridge-contracts': 1.2.2
+      '@ethersproject/abstract-provider': 5.7.0
+      '@ethersproject/providers': 5.7.2
+      '@offchainlabs/fund-distribution-contracts': 1.1.0
+      '@safe-global/protocol-kit': 4.1.7(typescript@5.2.2)(zod@4.3.6)
+      abitype: 0.9.8(typescript@5.2.2)(zod@4.3.6)
+      ethers: 5.7.2
+      jsonc-parser: 3.3.1
+      viem: 1.20.0(typescript@5.2.2)(zod@4.3.6)
+      zod: 4.3.6
+    transitivePeerDependencies:
+      - bufferutil
+      - supports-color
+      - typescript
+      - utf-8-validate
 
   '@arbitrum/nitro-contracts@1.1.1':
     dependencies:
@@ -3578,6 +3738,8 @@ snapshots:
       dotenv: 16.3.1
       yargs: 17.7.2
 
+  '@offchainlabs/fund-distribution-contracts@1.1.0': {}
+
   '@offchainlabs/prettier-config@0.2.1(prettier@2.8.8)':
     dependencies:
       prettier: 2.8.8
@@ -3706,7 +3868,7 @@ snapshots:
 
   '@safe-global/safe-core-sdk-types@5.1.0(typescript@5.2.2)(zod@4.3.6)':
     dependencies:
-      abitype: 1.0.5(typescript@5.2.2)(zod@4.3.6)
+      abitype: 1.2.4(typescript@5.2.2)(zod@4.3.6)
     transitivePeerDependencies:
       - typescript
       - zod
@@ -3741,7 +3903,7 @@ snapshots:
 
   '@types/bn.js@5.1.5':
     dependencies:
-      '@types/node': 20.9.0
+      '@types/node': 25.9.3
 
   '@types/chai@5.2.3':
     dependencies:
@@ -3762,13 +3924,17 @@ snapshots:
     dependencies:
       undici-types: 5.26.5
 
+  '@types/node@25.9.3':
+    dependencies:
+      undici-types: 7.24.6
+
   '@types/pbkdf2@3.1.2':
     dependencies:
-      '@types/node': 20.9.0
+      '@types/node': 25.9.3
 
   '@types/secp256k1@4.0.6':
     dependencies:
-      '@types/node': 20.9.0
+      '@types/node': 25.9.3
 
   '@types/yargs-parser@21.0.3': {}
 
@@ -3876,13 +4042,13 @@ snapshots:
       chai: 6.2.2
       tinyrainbow: 3.1.0
 
-  '@vitest/mocker@4.1.0(vite@7.3.2(@types/node@20.9.0)(lightningcss@1.32.0)(tsx@4.22.1)(yaml@2.8.3))':
+  '@vitest/mocker@4.1.0(vite@7.3.2(@types/node@25.9.3)(lightningcss@1.32.0)(tsx@4.22.1)(yaml@2.8.3))':
     dependencies:
       '@vitest/spy': 4.1.0
       estree-walker: 3.0.3
       magic-string: 0.30.21
     optionalDependencies:
-      vite: 7.3.2(@types/node@20.9.0)(lightningcss@1.32.0)(tsx@4.22.1)(yaml@2.8.3)
+      vite: 7.3.2(@types/node@25.9.3)(lightningcss@1.32.0)(tsx@4.22.1)(yaml@2.8.3)
 
   '@vitest/pretty-format@4.1.0':
     dependencies:
@@ -5808,6 +5974,8 @@ snapshots:
 
   undici-types@5.26.5: {}
 
+  undici-types@7.24.6: {}
+
   universalify@2.0.1: {}
 
   upper-case-first@2.0.2:
@@ -5841,7 +6009,7 @@ snapshots:
       - utf-8-validate
       - zod
 
-  vite@7.3.2(@types/node@20.9.0)(lightningcss@1.32.0)(tsx@4.22.1)(yaml@2.8.3):
+  vite@7.3.2(@types/node@25.9.3)(lightningcss@1.32.0)(tsx@4.22.1)(yaml@2.8.3):
     dependencies:
       esbuild: 0.27.7
       fdir: 6.5.0(picomatch@4.0.4)
@@ -5850,16 +6018,16 @@ snapshots:
       rollup: 4.61.0
       tinyglobby: 0.2.17
     optionalDependencies:
-      '@types/node': 20.9.0
+      '@types/node': 25.9.3
       fsevents: 2.3.3
       lightningcss: 1.32.0
       tsx: 4.22.1
       yaml: 2.8.3
 
-  vitest@4.1.0(@types/node@20.9.0)(vite@7.3.2(@types/node@20.9.0)(lightningcss@1.32.0)(tsx@4.22.1)(yaml@2.8.3)):
+  vitest@4.1.0(@types/node@25.9.3)(vite@7.3.2(@types/node@25.9.3)(lightningcss@1.32.0)(tsx@4.22.1)(yaml@2.8.3)):
     dependencies:
       '@vitest/expect': 4.1.0
-      '@vitest/mocker': 4.1.0(vite@7.3.2(@types/node@20.9.0)(lightningcss@1.32.0)(tsx@4.22.1)(yaml@2.8.3))
+      '@vitest/mocker': 4.1.0(vite@7.3.2(@types/node@25.9.3)(lightningcss@1.32.0)(tsx@4.22.1)(yaml@2.8.3))
       '@vitest/pretty-format': 4.1.0
       '@vitest/runner': 4.1.0
       '@vitest/snapshot': 4.1.0
@@ -5876,10 +6044,10 @@ snapshots:
       tinyexec: 1.2.4
       tinyglobby: 0.2.17
       tinyrainbow: 3.1.0
-      vite: 7.3.2(@types/node@20.9.0)(lightningcss@1.32.0)(tsx@4.22.1)(yaml@2.8.3)
+      vite: 7.3.2(@types/node@25.9.3)(lightningcss@1.32.0)(tsx@4.22.1)(yaml@2.8.3)
       why-is-node-running: 2.3.0
     optionalDependencies:
-      '@types/node': 20.9.0
+      '@types/node': 25.9.3
     transitivePeerDependencies:
       - msw
 

@@ -1,6 +1,6 @@
 import { Chain, createPublicClient, http, Address, defineChain } from 'viem';
 import { privateKeyToAccount } from 'viem/accounts';
-import { arbitrumSepolia } from 'viem/chains';
+import { mainnet } from 'viem/chains';
 import {
   createTokenBridgeEnoughCustomFeeTokenAllowance,
   createTokenBridgePrepareCustomFeeTokenApprovalTransactionRequest,
@@ -42,7 +42,7 @@ if (typeof process.env.PARENT_CHAIN_RPC === 'undefined' || process.env.PARENT_CH
 }
 
 // set the parent chain and create a public client for it
-const parentChain = arbitrumSepolia;
+const parentChain = mainnet;
 const parentChainPublicClient = createPublicClient({
   chain: parentChain,
   transport: http(process.env.PARENT_CHAIN_RPC),
@@ -51,9 +51,9 @@ const parentChainPublicClient = createPublicClient({
 // define chain config for the orbit chain
 const orbitChain = defineChain({
   id: Number(process.env.ORBIT_CHAIN_ID),
-  network: 'Orbit chain',
-  name: 'orbit',
-  nativeCurrency: { name: 'Ether', symbol: 'ETH', decimals: 18 },
+  network: 'OMAChain',
+  name: 'OMAChain',
+  nativeCurrency: { name: 'OMA', symbol: 'OMA', decimals: 18 },
   rpcUrls: {
     default: {
       http: [process.env.ORBIT_CHAIN_RPC],
@@ -107,6 +107,7 @@ async function main() {
       rollupOwner: rollupOwner.address,
     },
     parentChainPublicClient,
+    orbitChainPublicClient,
     account: rollupOwner.address,
   });
 

@@ -1,6 +1,6 @@
 import { Chain, createPublicClient, http, Address } from 'viem';
 import { privateKeyToAccount } from 'viem/accounts';
-import { arbitrumSepolia } from 'viem/chains';
+import { sepolia } from 'viem/chains';
 import {
   createRollupFetchTransactionHash,
   createRollupPrepareTransactionReceipt,
@@ -35,7 +35,7 @@ function getBlockExplorerUrl(chain: Chain) {
 }
 
 // set the parent chain and create a public client for it
-const parentChain = arbitrumSepolia;
+const parentChain = sepolia;
 const parentChainPublicClient = createPublicClient({
   chain: parentChain,
   transport: http(process.env.PARENT_CHAIN_RPC),
@@ -55,10 +55,12 @@ async function main() {
   //
   // get the core contracts
   console.log('Fetching UpgradeExecutor address in the parent chain...');
-  const transactionHash = await createRollupFetchTransactionHash({
-    rollup: process.env.ROLLUP_ADDRESS as Address,
-    publicClient: parentChainPublicClient,
-  });
+  const transactionHash = process.env.ROLLUP_CREATION_TRANSACTION_HASH
+    ? (process.env.ROLLUP_CREATION_TRANSACTION_HASH as `0x${string}`)
+    : await createRollupFetchTransactionHash({
+        rollup: process.env.ROLLUP_ADDRESS as Address,
+        publicClient: parentChainPublicClient,
+      });
   const transactionReceipt = createRollupPrepareTransactionReceipt(
     await parentChainPublicClient.getTransactionReceipt({ hash: transactionHash }),
   );
@@ -77,6 +79,11 @@ async function main() {
   console.log(
     `Before executing, the address ${newValidators[0]} status in validator list is ${beforeStatus}`,
   );
+
+  if (beforeStatus) {
+    console.log(`Address ${newValidators[0]} is already a validator. Nothing to do.`);
+    return;
+  }
 
   /*
    You can also use the following code to check validator status, it will return a list 
